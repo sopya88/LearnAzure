@@ -39,14 +39,17 @@ function ConfettiBurst({ accent }: { accent: string }) {
 
 /* ── Slide card ──────────────────────────────────────────────── */
 function SlideCard({
-  slide, total, accent, light, index, episodeId, isFirst,
+  slide, total, accent, light, index, episodeId,
 }: {
   slide: Slide; total: number; accent: string; light: string;
-  index: number; episodeId: number; isFirst: boolean;
+  index: number; episodeId: number;
 }) {
   const [scriptOpen, setScriptOpen] = useState(false);
   const shouldReduce = useReducedMotion();
-  const meta = EPISODE_META[episodeId];
+  const epMeta = EPISODE_META[episodeId];
+  const slideMeta = epMeta?.slides?.[slide.id] ?? {};
+  const diagramId = slideMeta.diagram ?? epMeta?.slides?.[1]?.diagram;
+  const techPills = slideMeta.tech ?? epMeta?.tech ?? [];
 
   return (
     <motion.div
@@ -55,33 +58,31 @@ function SlideCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.07, ease: [0.25, 0.46, 0.45, 0.94] }}
       whileHover={shouldReduce ? undefined : {
-        scale: 1.004,
-        borderColor: accent + "55",
+        scale: 1.003,
+        borderColor: accent + "60",
         transition: { duration: 0.15 },
       }}
     >
       {/* Accent top line */}
       <div
         className="absolute inset-x-0 top-0 h-px"
-        style={{ background: `linear-gradient(90deg, transparent, ${accent}80, transparent)` }}
+        style={{ background: `linear-gradient(90deg, transparent, ${accent}90, transparent)` }}
       />
 
-      {/* Slide chrome bar */}
-      <div className="flex items-center justify-between px-5 py-3 border-b border-[#23252a] bg-[#141516]">
-        <div className="flex items-center gap-2.5 flex-wrap">
+      {/* Chrome bar */}
+      <div className="flex items-center justify-between px-5 py-3 border-b border-[#23252a] bg-[#141516] gap-3">
+        <div className="flex items-center gap-2.5 flex-wrap min-w-0">
           <div
             className="w-6 h-6 rounded-md flex items-center justify-center text-white text-[11px] font-bold flex-shrink-0"
             style={{ background: accent }}
           >
             {slide.id}
           </div>
-          <span className="text-[11px] font-medium tracking-[0.04em] uppercase text-[#62666d]">
+          <span className="text-[11px] font-medium tracking-[0.04em] uppercase text-[#62666d] flex-shrink-0">
             Slide {slide.id} / {total}
           </span>
-          {/* Tech pills — only on first slide */}
-          {isFirst && meta?.tech && meta.tech.length > 0 && (
-            <TechPills techs={meta.tech} />
-          )}
+          {/* Tech pills on every slide */}
+          {techPills.length > 0 && <TechPills techs={techPills} />}
         </div>
         <span
           className="text-[11px] font-medium px-2 py-0.5 rounded-full border flex-shrink-0"
@@ -91,43 +92,50 @@ function SlideCard({
         </span>
       </div>
 
-      {/* Diagram — show on first slide if episode has one */}
-      {isFirst && meta?.diagram && (
-        <motion.div
-          className="border-b border-[#23252a]"
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: "auto" }}
-          transition={{ duration: 0.5, delay: index * 0.07 + 0.2 }}
-        >
-          <ModuleDiagram id={meta.diagram} className="rounded-none border-0 bg-[#0a0b0c]" />
-        </motion.div>
-      )}
+      {/* ── 2-column body: content LEFT, diagram RIGHT ───────── */}
+      <div className="flex flex-col md:flex-row">
 
-      {/* Slide body */}
-      <div className="px-5 py-6 md:px-10 md:py-8 flex flex-col justify-center min-h-[180px]">
-        <h2
-          className="text-base md:text-2xl font-semibold text-[#f7f8f8] mb-4 leading-tight"
-          style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.025em" }}
-        >
-          {slide.title}
-        </h2>
-        <ul className="space-y-2.5">
-          {slide.bullets.map((bullet, i) => (
-            <motion.li
-              key={i}
-              className="flex items-start gap-3"
-              initial={shouldReduce ? false : { opacity: 0, x: -8 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.25, delay: index * 0.07 + 0.1 + i * 0.04 }}
-            >
-              <span
-                className="mt-[7px] w-1.5 h-1.5 rounded-full flex-shrink-0"
-                style={{ background: accent }}
-              />
-              <span className="text-[#8a8f98] text-sm leading-relaxed">{bullet}</span>
-            </motion.li>
-          ))}
-        </ul>
+        {/* Content column */}
+        <div className="flex-1 px-6 py-6 md:px-8 md:py-8 flex flex-col justify-center">
+          <motion.h2
+            className="text-base md:text-xl font-semibold text-[#f7f8f8] mb-4 leading-tight"
+            style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.025em" }}
+            initial={shouldReduce ? false : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: index * 0.07 + 0.05 }}
+          >
+            {slide.title}
+          </motion.h2>
+          <ul className="space-y-2.5">
+            {slide.bullets.map((bullet, i) => (
+              <motion.li
+                key={i}
+                className="flex items-start gap-3"
+                initial={shouldReduce ? false : { opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.25, delay: index * 0.07 + 0.12 + i * 0.05 }}
+              >
+                <span
+                  className="mt-[7px] w-1.5 h-1.5 rounded-full flex-shrink-0"
+                  style={{ background: accent }}
+                />
+                <span className="text-[#8a8f98] text-sm leading-relaxed">{bullet}</span>
+              </motion.li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Diagram column — every slide */}
+        {diagramId && (
+          <motion.div
+            className="md:w-[52%] border-t md:border-t-0 md:border-l border-[#23252a] bg-[#080909] flex items-center justify-center p-2"
+            initial={shouldReduce ? false : { opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4, delay: index * 0.07 + 0.15 }}
+          >
+            <ModuleDiagram id={diagramId} className="border-0 rounded-none bg-transparent p-0" />
+          </motion.div>
+        )}
       </div>
 
       {/* Mobile script toggle */}
@@ -426,7 +434,6 @@ ${video.slides.map((s) => `<div class="card">
                       light={light}
                       index={idx}
                       episodeId={video.id}
-                      isFirst={idx === 0}
                     />
                   </div>
 
