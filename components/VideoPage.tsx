@@ -1,5 +1,6 @@
 "use client";
-import { useState } from "react";
+import { useState, useCallback } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Video, Slide, CourseType } from "@/lib/data";
 import { useProgress } from "@/lib/useProgress";
 
@@ -17,13 +18,21 @@ const THEME: Record<CourseType, { accent: string; light: string; label: string }
 };
 
 /* ── Slide card ─────────────────────────────────────────────── */
-function SlideCard({ slide, total, accent, light }: {
-  slide: Slide; total: number; accent: string; light: string;
+function SlideCard({ slide, total, accent, light, index = 0 }: {
+  slide: Slide; total: number; accent: string; light: string; index?: number;
 }) {
   const [scriptOpen, setScriptOpen] = useState(false);
+  const shouldReduce = useReducedMotion();
 
   return (
-    <div className="bg-[#0f1011] rounded-2xl border border-[#23252a] overflow-hidden print-slide">
+    <motion.div
+      className="bg-[#0f1011] rounded-2xl border border-[#23252a] overflow-hidden print-slide"
+      initial={shouldReduce ? false : { opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: index * 0.07, ease: [0.25, 0.46, 0.45, 0.94] }}
+      whileHover={shouldReduce ? undefined : { scale: 1.005, borderColor: accent + "50" }}
+      style={{ borderColor: "#23252a" }}
+    >
       {/* Slide chrome bar */}
       <div className="flex items-center justify-between px-5 py-3 border-b border-[#23252a] bg-[#141516]">
         <div className="flex items-center gap-2.5">
@@ -86,13 +95,21 @@ function SlideCard({ slide, total, accent, light }: {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
         </button>
-        {scriptOpen && (
-          <div className="px-5 py-4 bg-[#141516] border-t border-[#23252a]">
-            <p className="text-[#62666d] text-sm leading-relaxed italic">&ldquo;{slide.script}&rdquo;</p>
-          </div>
-        )}
+        <AnimatePresence>
+          {scriptOpen && (
+            <motion.div
+              className="px-5 py-4 bg-[#141516] border-t border-[#23252a]"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <p className="text-[#62666d] text-sm leading-relaxed italic">&ldquo;{slide.script}&rdquo;</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -179,7 +196,13 @@ ${video.slides.map((s) => `<div class="card">
     <div className="flex-1" style={{ background: "#010102" }}>
 
       {/* ── Header ──────────────────────────────────────────── */}
-      <div className="border-b border-[#23252a] bg-[#0f1011] px-4 md:px-8 py-5 md:py-6" data-no-print>
+      <motion.div
+        className="border-b border-[#23252a] bg-[#0f1011] px-4 md:px-8 py-5 md:py-6"
+        data-no-print
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.3 }}
+      >
 
         {/* Title row */}
         <div className="flex items-start justify-between gap-4 mb-4">
@@ -303,20 +326,28 @@ ${video.slides.map((s) => `<div class="card">
             </button>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       {/* ── Content ─────────────────────────────────────────── */}
       <div className="px-4 md:px-8 py-6 md:py-8">
+        <AnimatePresence mode="wait">
 
         {/* Slides tab */}
         {activeTab === "slides" && (
-          <div className="space-y-5">
-            {video.slides.map((slide) => (
+          <motion.div
+            key="slides"
+            className="space-y-5"
+            initial={{ opacity: 0, x: -8 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 8 }}
+            transition={{ duration: 0.2 }}
+          >
+            {video.slides.map((slide, idx) => (
               <div key={slide.id} className="flex flex-col md:flex-row gap-4 items-stretch">
 
                 {/* Slide card */}
                 <div className={`w-full transition-all ${!presentMode && showScript ? "md:flex-[2]" : ""}`}>
-                  <SlideCard slide={slide} total={video.slides.length} accent={accent} light={light} />
+                  <SlideCard slide={slide} total={video.slides.length} accent={accent} light={light} index={idx} />
                 </div>
 
                 {/* Desktop script panel */}
@@ -369,12 +400,20 @@ ${video.slides.map((s) => `<div class="card">
                 </div>
               </div>
             )}
-          </div>
+          </motion.div>
         )}
 
         {/* YouTube assets tab */}
         {activeTab === "youtube" && (
-          <div className="space-y-4 max-w-3xl" data-no-print>
+          <motion.div
+            key="youtube"
+            className="space-y-4 max-w-3xl"
+            data-no-print
+            initial={{ opacity: 0, x: 8 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -8 }}
+            transition={{ duration: 0.2 }}
+          >
             <AssetCard accent={accent} light={light} label="SEO Title" icon="🎯" content={video.youtubeAssets.seoTitle} onCopy={() => copy(video.youtubeAssets.seoTitle, "title")} copied={copiedField === "title"} />
             <AssetCard accent={accent} light={light} label="Thumbnail Text" icon="🖼️" content={video.youtubeAssets.thumbnailText} onCopy={() => copy(video.youtubeAssets.thumbnailText, "thumb")} copied={copiedField === "thumb"} />
             <AssetCard accent={accent} light={light} label="YouTube Description" icon="📝" content={video.youtubeAssets.description} onCopy={() => copy(video.youtubeAssets.description, "desc")} copied={copiedField === "desc"} multiline />
@@ -411,8 +450,9 @@ ${video.slides.map((s) => `<div class="card">
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
+        </AnimatePresence>
       </div>
     </div>
   );

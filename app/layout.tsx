@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="antialiased bg-[#060c18] h-screen overflow-hidden">
+      <body className="antialiased h-screen overflow-hidden" style={{ background: "var(--canvas)" }}>
         <SidebarWrapper>{children}</SidebarWrapper>
       </body>
     </html>
