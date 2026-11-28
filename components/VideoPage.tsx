@@ -11,7 +11,8 @@ import { sounds } from "@/lib/sounds";
 const THEME: Record<CourseType, { accent: string; light: string; label: string }> = {
   "Azure Cloud":       { accent: "#3b82f6", light: "#93c5fd", label: "Azure Cloud"       },
   "Azure AI":          { accent: "#8b5cf6", light: "#c4b5fd", label: "Azure AI"          },
-  "Career Mentorship": { accent: "#10b981", light: "#6ee7b7", label: "Career Mentorship" },
+  "Career Mentorship":      { accent: "#10b981", light: "#6ee7b7", label: "Career Mentorship"      },
+  "Software Architecture":  { accent: "#f59e0b", light: "#fcd34d", label: "Software Architecture"  },
 };
 
 /* ── Diagram fullscreen modal ────────────────────────────────── */

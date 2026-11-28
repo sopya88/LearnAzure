@@ -238,4 +238,17 @@ export const EPISODE_META: Record<number, EpisodeMeta> = {
   57: { tech: ["azure", "python", "typescript"], slides: { 5: { diagram: "rest-api" } } },
   // ep58 s3=Model Selection (no match); s5=Token Budgeting (no match)
   58: { tech: ["azure", "python"], slides: {} },
+
+  /* ── Software Architecture episodes ──────────────────────────── */
+  75: { tech: ["typescript", "python"], slides: {} },
+  76: { tech: ["typescript", "python"], slides: {} },
+  77: { tech: ["typescript", "python"], slides: { 3: { diagram: "client-server" } } },
+  78: { tech: ["typescript", "python"], slides: {} },
+  79: { tech: ["typescript", "python"], slides: { 3: { diagram: "rest-api" } } },
+  80: { tech: ["typescript", "python"], slides: {} },
+  81: { tech: ["typescript", "python"], slides: { 3: { diagram: "web-stack" } } },
+  82: { tech: ["typescript", "python"], slides: { 3: { diagram: "cicd-pipeline" } } },
+  83: { tech: ["typescript", "python"], slides: { 3: { diagram: "database-types" }, 5: { diagram: "cloud-providers" } } },
+  84: { tech: ["typescript", "python"], slides: { 3: { diagram: "docker-pipeline" } } },
+  85: { tech: ["typescript", "python"], slides: { 3: { diagram: "it-career-tracks" }, 5: { diagram: "salary-progression" } } },
 };

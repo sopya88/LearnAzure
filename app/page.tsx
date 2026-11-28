@@ -7,6 +7,7 @@ import CourseProgressBar from "@/components/CourseProgressBar";
 const cloudVideos  = getVideoByCourse("Azure Cloud");
 const aiVideos     = getVideoByCourse("Azure AI");
 const careerVideos = getVideoByCourse("Career Mentorship");
+const archVideos   = getVideoByCourse("Software Architecture");
 
 const COURSES = [
   {
@@ -50,6 +51,20 @@ const COURSES = [
     description:
       "Complete IT career guide — programming, web, cloud, AI tools, interview prep, resume, LinkedIn, and freelancing. From fresher to ₹20 LPA.",
     highlights: ["17 Modules", "Resume", "LinkedIn", "Interview", "Freelancing", "₹20 LPA"],
+  },
+  {
+    id: "Software Architecture",
+    title: "Software Architecture & Design",
+    subtitle: "Clean Code · SOLID · Design Patterns · System Design",
+    cert: "No cert required → FAANG interviews",
+    accent: "#f59e0b",
+    light: "#fcd34d",
+    episodes: archVideos,
+    icon: "🏗️",
+    emoji: "⚙️",
+    description:
+      "Master software architecture from clean code and SOLID principles to all 23 GoF design patterns, UML diagrams, system design fundamentals, and scalable architectural styles.",
+    highlights: ["Clean Code", "SOLID", "Design Patterns", "UML", "System Design", "Microservices"],
   },
 ];
 
@@ -118,7 +133,7 @@ export default function Home() {
             transition={{ duration: 0.4, delay: 0.25 }}
           >
             Three complete courses — Azure Cloud, Azure AI, and IT Career Mentorship.
-            Slide decks, speaker scripts, diagrams, demo steps, and YouTube assets for every episode.
+            Slide decks, speaker scripts, diagrams, demo steps, and YouTube assets for every episode across all four courses.
           </motion.p>
         </motion.div>
 
@@ -130,7 +145,7 @@ export default function Home() {
           transition={{ duration: 0.4, delay: 0.3 }}
         >
           {[
-            { value: "3",         label: "Courses",   accent: "#3b82f6", bg: "#3b82f6" },
+            { value: "4",         label: "Courses",   accent: "#3b82f6", bg: "#3b82f6" },
             { value: `${videos.length}+`, label: "Episodes",  accent: "#8b5cf6", bg: "#8b5cf6" },
             { value: `${totalSlides}+`,   label: "Slides",    accent: "#10b981", bg: "#10b981" },
             { value: "2026",      label: "Updated",   accent: "#f59e0b", bg: "#f59e0b" },
