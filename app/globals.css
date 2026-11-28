@@ -197,6 +197,65 @@ pre {
 .animate-fade-up { animation: fade-up 0.4s ease-out both; }
 .animate-fade-in { animation: fade-in 0.3s ease-out both; }
 
+/* ── Particle dot grid background ───────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(circle, #23252a 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Cinematic glow orb ──────────────────────────────────────── */
+@keyframes orb-pulse {
+  0%, 100% { opacity: 0.18; transform: scale(1); }
+  50%       { opacity: 0.28; transform: scale(1.08); }
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: orb-pulse 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.orb-azure  { background: radial-gradient(circle, #3b82f640, transparent 70%); }
+.orb-ai     { background: radial-gradient(circle, #8b5cf640, transparent 70%); }
+.orb-career { background: radial-gradient(circle, #10b98140, transparent 70%); }
+
+/* ── Glassmorphism card ──────────────────────────────────────── */
+.glass {
+  background: rgba(15,16,17,0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ── Scan line animation ─────────────────────────────────────── */
+@keyframes scan {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+.scan-line {
+  position: fixed;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(59,130,246,0.15), transparent);
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Typewriter cursor ───────────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor { animation: blink 1s step-end infinite; }
+
+/* ── Number counter roll-up animation ───────────────────────── */
+@keyframes count-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.count-up { animation: count-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
 /* ── Print styles ───────────────────────────────────────────── */
 @media print {
   aside, [data-no-print] { display: none !important; }
