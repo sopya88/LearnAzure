@@ -139,6 +139,15 @@ export const EPISODE_META: Record<number, EpisodeMeta> = {
     },
   },
 
+  /* ── Ep 74 — Forward Deployed Engineer (FDE) ────────────────── */
+  74: {
+    tech: ["python", "azure", "fastapi", "postgresql"],
+    slides: {
+      3: { diagram: "rest-api",    tech: ["python", "fastapi", "postgresql"] },
+      5: { diagram: "it-career-tracks", tech: ["python", "azure", "aws"] },
+    },
+  },
+
   /* ── Ep 73 — Interview Prep + Freelancing ────────────────────── */
   73: {
     tech: ["python", "javascript", "typescript"],
