@@ -106,7 +106,7 @@ function SlideCard({
   const shouldReduce = useReducedMotion();
   const epMeta = EPISODE_META[episodeId];
   const slideMeta = epMeta?.slides?.[slide.id] ?? {};
-  const diagramId = (slideMeta.diagram ?? epMeta?.slides?.[1]?.diagram) as DiagramId | undefined;
+  const diagramId = slideMeta.diagram as DiagramId | undefined;
   const techPills = (slideMeta.tech ?? epMeta?.tech ?? []);
 
   const cardRef = useRef<HTMLDivElement>(null);

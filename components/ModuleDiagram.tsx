@@ -126,50 +126,62 @@ function HttpFlowDiagram() {
 
 /* ── Client-Server Architecture ─────────────────────────────── */
 function ClientServerDiagram() {
+  const clients = [
+    { icon: "📱", label: "Mobile App", y: 20 },
+    { icon: "🌐", label: "Browser",    y: 90 },
+    { icon: "💻", label: "Desktop App",y: 160 },
+  ];
   return (
-    <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" className="w-full max-w-2xl">
+    <svg viewBox="0 0 580 240" xmlns="http://www.w3.org/2000/svg" className="w-full max-w-2xl">
       {/* Clients */}
-      {[["📱", "Mobile App", 30], ["🌐", "Browser", 110], ["💻", "Desktop App", 190]].map(([icon, label, y], i) => (
-        <Box key={i} x={10} y={y as number} w={120} h={55} fill="#1a1b2e" stroke="#3b82f6">
-          <text x={70} y={(y as number) + 23} textAnchor="middle" fontSize="18" fontFamily="system-ui">{icon}</text>
-          <Label x={70} y={(y as number) + 42} text={label as string} size={10} fill="#93c5fd" weight="600" />
+      {clients.map(({ icon, label, y }, i) => (
+        <Box key={i} x={10} y={y} w={120} h={58} fill="#1a1b2e" stroke="#3b82f6" rx={8}>
+          <text x={70} y={y + 26} textAnchor="middle" fontSize="18" fontFamily="system-ui">{icon}</text>
+          <Label x={70} y={y + 46} text={label} size={10} fill="#93c5fd" weight="600" />
         </Box>
       ))}
 
       {/* REST API layer */}
-      <Box x={180} y={80} w={100} h={60} fill="#161620" stroke="#8b5cf6" rx={6}>
-        <Label x={230} y={106} text="REST API" size={12} fill="#c4b5fd" weight="700" />
-        <Label x={230} y={122} text="GET/POST/PUT/DELETE" size={8} fill={M} />
+      <Box x={185} y={82} w={110} h={70} fill="#161620" stroke="#8b5cf6" rx={8}>
+        <Label x={240} y={110} text="REST API" size={12} fill="#c4b5fd" weight="700" />
+        <Label x={240} y={126} text="GET / POST" size={8.5} fill={M} />
+        <Label x={240} y={140} text="PUT / DELETE" size={8.5} fill={M} />
       </Box>
 
       {/* Server */}
-      <Box x={320} y={60} w={110} h={100} fill="#0f2010" stroke="#10b981">
-        <text x={375} y={94} textAnchor="middle" fontSize="22" fontFamily="system-ui">🖥</text>
-        <Label x={375} y={114} text="Application" size={11} fill="#6ee7b7" weight="600" />
-        <Label x={375} y={130} text="Server" size={11} fill="#6ee7b7" weight="600" />
-        <Label x={375} y={148} text="Logic + Auth" size={9} fill={M} />
+      <Box x={345} y={62} w={110} h={110} fill="#0f2010" stroke="#10b981" rx={8}>
+        <text x={400} y={98} textAnchor="middle" fontSize="22" fontFamily="system-ui">🖥</text>
+        <Label x={400} y={118} text="Application" size={11} fill="#6ee7b7" weight="600" />
+        <Label x={400} y={134} text="Server" size={11} fill="#6ee7b7" weight="600" />
+        <Label x={400} y={152} text="Logic + Auth" size={9} fill={M} />
       </Box>
 
       {/* Database */}
-      <Box x={460} y={60} w={90} h={100} fill="#1a1200" stroke="#f59e0b">
-        <text x={505} y={94} textAnchor="middle" fontSize="22" fontFamily="system-ui">🗄</text>
-        <Label x={505} y={114} text="Database" size={11} fill="#fbbf24" weight="600" />
-        <Label x={505} y={130} text="PostgreSQL" size={9} fill={M} />
-        <Label x={505} y={146} text="MongoDB" size={9} fill={M} />
+      <Box x={475} y={62} w={96} h={110} fill="#1a1200" stroke="#f59e0b" rx={8}>
+        <text x={523} y={98} textAnchor="middle" fontSize="22" fontFamily="system-ui">🗄</text>
+        <Label x={523} y={118} text="Database" size={11} fill="#fbbf24" weight="600" />
+        <Label x={523} y={134} text="PostgreSQL" size={9} fill={M} />
+        <Label x={523} y={150} text="MongoDB" size={9} fill={M} />
       </Box>
 
-      {/* Arrows */}
-      {[57, 137, 217].map((y, i) => (
-        <Arrow key={i} x1={130} y1={y} x2={180} y2={110} color="#3b82f6" />
+      {/* Client → REST API arrows */}
+      {clients.map(({ y }, i) => (
+        <Arrow key={i} x1={130} y1={y + 29} x2={185} y2={117} color="#3b82f6" />
       ))}
-      <Arrow x1={280} y1={110} x2={320} y2={110} color="#8b5cf6" />
-      <Arrow x1={430} y1={110} x2={460} y2={110} color="#10b981" />
-      <Arrow x1={460} y1={120} x2={430} y2={120} color="#f59e0b" />
 
+      {/* REST API → Server */}
+      <Arrow x1={295} y1={117} x2={345} y2={117} color="#8b5cf6" />
       {/* JSON label */}
-      <Box x={284} y={94} w={36} h={18} fill="#161620" stroke="#8b5cf6" rx={3}>
-        <Label x={302} y={106} text="JSON" size={8} fill="#c4b5fd" />
+      <Box x={300} y={100} w={38} h={18} fill="#161620" stroke="#8b5cf6" rx={3}>
+        <Label x={319} y={112} text="JSON" size={8} fill="#c4b5fd" />
       </Box>
+
+      {/* Server ↔ Database */}
+      <Arrow x1={455} y1={112} x2={475} y2={112} color="#10b981" />
+      <Arrow x1={475} y1={124} x2={455} y2={124} color="#f59e0b" />
+
+      {/* Footer */}
+      <Label x={290} y={228} text="Request → REST API → Server logic → Database query → JSON Response" size={9} fill={M} />
     </svg>
   );
 }
