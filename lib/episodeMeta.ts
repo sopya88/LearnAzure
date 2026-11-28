@@ -200,23 +200,42 @@ export const EPISODE_META: Record<number, EpisodeMeta> = {
   55: { tech: ["azure"], slides: { 2: { diagram: "zero-trust" }, 5: { diagram: "cloud-providers" } } },
 
   /* ── Azure AI episodes ────────────────────────────────────────── */
+  // ep18 s3=AI Foundry Platform Tour → cloud-providers; s5=Course Roadmap → ai-ml-paths
   18: { tech: ["azure", "python"], slides: { 3: { diagram: "cloud-providers", tech: ["azure", "python"] }, 5: { diagram: "ai-ml-paths" } } },
-  19: { tech: ["azure", "python"], slides: { 3: { diagram: "rest-api",        tech: ["python", "azure"] }, 5: { diagram: "cloud-providers" } } },
-  20: { tech: ["azure", "python"], slides: { 3: { diagram: "rest-api",        tech: ["azure", "python"] }, 5: { diagram: "web-stack" } } },
-  21: { tech: ["azure", "python", "fastapi"], slides: { 3: { diagram: "rest-api" }, 5: { diagram: "cicd-pipeline" } } },
-  22: { tech: ["azure", "python"], slides: { 3: { diagram: "rest-api",        tech: ["azure", "python"] }, 5: { diagram: "zero-trust" } } },
-  23: { tech: ["azure", "python"], slides: { 3: { diagram: "client-server",   tech: ["azure", "python"] }, 5: { diagram: "rest-api" } } },
-  24: { tech: ["azure", "python"], slides: { 3: { diagram: "rest-api",        tech: ["azure", "python"] }, 5: { diagram: "cloud-providers" } } },
-  25: { tech: ["azure", "python", "typescript"], slides: { 3: { diagram: "rest-api" }, 5: { diagram: "web-stack" } } },
-  26: { tech: ["azure", "python"], slides: { 3: { diagram: "rest-api",        tech: ["azure", "python"] }, 5: { diagram: "docker-pipeline" } } },
-  33: { tech: ["azure", "python"], slides: { 3: { diagram: "ai-ml-paths",     tech: ["azure", "python"] }, 5: { diagram: "cloud-providers" } } },
-  41: { tech: ["azure", "python"], slides: { 3: { diagram: "cloud-providers", tech: ["azure", "python"] }, 5: { diagram: "rest-api" } } },
-  42: { tech: ["azure", "python"], slides: { 3: { diagram: "rest-api",        tech: ["azure", "python"] }, 5: { diagram: "cloud-providers" } } },
-  43: { tech: ["azure", "python", "fastapi"], slides: { 3: { diagram: "rest-api" }, 5: { diagram: "ai-ml-paths" } } },
-  44: { tech: ["azure", "python"], slides: { 3: { diagram: "owasp-top10",     tech: ["azure", "python"] }, 5: { diagram: "zero-trust" } } },
-  45: { tech: ["azure", "python"], slides: { 3: { diagram: "database-types",  tech: ["azure", "python"] }, 5: { diagram: "cloud-providers" } } },
-  50: { tech: ["azure", "python"], slides: { 3: { diagram: "ai-ml-paths",     tech: ["azure", "python"] }, 5: { diagram: "cloud-providers" } } },
-  56: { tech: ["azure", "python"], slides: { 3: { diagram: "rest-api",        tech: ["azure", "python"] }, 5: { diagram: "cicd-pipeline" } } },
-  57: { tech: ["azure", "python", "typescript"], slides: { 3: { diagram: "rest-api" }, 5: { diagram: "cloud-providers" } } },
-  58: { tech: ["azure", "python"], slides: { 3: { diagram: "cloud-providers", tech: ["azure", "python"] }, 5: { diagram: "rest-api" } } },
+  // ep19 s3=Available Models → cloud-providers; s5=RAG Architecture → rest-api
+  19: { tech: ["azure", "python"], slides: { 3: { diagram: "cloud-providers", tech: ["python", "azure"] }, 5: { diagram: "rest-api" } } },
+  // ep20 s3=Keyword vs Semantic vs Vector (no matching diagram); s5=Building a Search Index → rest-api
+  20: { tech: ["azure", "python"], slides: { 5: { diagram: "rest-api", tech: ["azure", "python"] } } },
+  // ep21 s3=AutoML (no matching diagram); s5=Model Training & Tracking → cicd-pipeline
+  21: { tech: ["azure", "python", "fastapi"], slides: { 5: { diagram: "cicd-pipeline" } } },
+  // ep22 s3=Prebuilt Models (no match); s5=Real-World Use Cases (no match)
+  22: { tech: ["azure", "python"], slides: {} },
+  // ep23 s3=Speech-to-Text → client-server ✓; s5=Meeting Transcription (no match)
+  23: { tech: ["azure", "python"], slides: { 3: { diagram: "client-server", tech: ["azure", "python"] } } },
+  // ep24 s3=Sentiment Analysis (no match); s5=CLU (no match)
+  24: { tech: ["azure", "python"], slides: {} },
+  // ep25 s3=Image Analysis API → rest-api ✓; s5=Custom Vision (no match)
+  25: { tech: ["azure", "python", "typescript"], slides: { 3: { diagram: "rest-api" } } },
+  // ep26 s3=Document Ingestion Pipeline → docker-pipeline; s5=Answer Generation → rest-api
+  26: { tech: ["azure", "python"], slides: { 3: { diagram: "docker-pipeline", tech: ["azure", "python"] }, 5: { diagram: "rest-api" } } },
+  // ep33 s3=AZ-204 Key Skills (no match); s5=AI-901 Exam → ai-ml-paths
+  33: { tech: ["azure", "python"], slides: { 5: { diagram: "ai-ml-paths", tech: ["azure", "python"] } } },
+  // ep41 s3=Hub & Project Structure → cloud-providers ✓; s5=Prompt Flow (no match)
+  41: { tech: ["azure", "python"], slides: { 3: { diagram: "cloud-providers", tech: ["azure", "python"] } } },
+  // ep42 s3=Knowledge Sources (no match); s5=Actions → rest-api
+  42: { tech: ["azure", "python"], slides: { 5: { diagram: "rest-api", tech: ["azure", "python"] } } },
+  // ep43 s3=When to Fine-Tune (no match); s5=Fine-Tuning in Foundry (no match)
+  43: { tech: ["azure", "python", "fastapi"], slides: {} },
+  // ep44 s3=Content Safety → owasp-top10 ✓; s5=Red Teaming → zero-trust ✓
+  44: { tech: ["azure", "python"], slides: { 3: { diagram: "owasp-top10", tech: ["azure", "python"] }, 5: { diagram: "zero-trust" } } },
+  // ep45 s3=OneLake Data Lake → database-types ✓; s5=Real-Time Analytics (no match)
+  45: { tech: ["azure", "python"], slides: { 3: { diagram: "database-types", tech: ["azure", "python"] } } },
+  // ep50 s3=Azure Certification Roadmap → ai-ml-paths ✓; s5=Projects to Build (no match)
+  50: { tech: ["azure", "python"], slides: { 3: { diagram: "ai-ml-paths", tech: ["azure", "python"] } } },
+  // ep56 s3=Plugins (no match); s5=Memory & Vector Stores (no match)
+  56: { tech: ["azure", "python"], slides: {} },
+  // ep57 s3=AutoGen Multi-Agent (no match); s5=Azure AI Agents Service → rest-api
+  57: { tech: ["azure", "python", "typescript"], slides: { 5: { diagram: "rest-api" } } },
+  // ep58 s3=Model Selection (no match); s5=Token Budgeting (no match)
+  58: { tech: ["azure", "python"], slides: {} },
 };
