@@ -27,7 +27,7 @@ const COURSES = [
     id: "Azure AI",
     title: "Azure AI Engineering",
     subtitle: "AI Foundry · OpenAI · ML · RAG · Copilot",
-    cert: "AI-900 → AI-102",
+    cert: "AI-901 → AZ-204",
     accent: "#8b5cf6",
     light: "#c4b5fd",
     episodes: aiVideos,
@@ -35,7 +35,7 @@ const COURSES = [
     emoji: "🔮",
     description:
       "Build production AI applications with Azure AI Foundry, OpenAI, RAG, Copilot Studio, fine-tuning, and responsible AI — all on Azure.",
-    highlights: ["AI-900", "AI-102", "OpenAI", "RAG", "Copilot Studio", "Fine-tuning"],
+    highlights: ["AI-901", "Microsoft Foundry", "OpenAI", "RAG", "Copilot Studio", "Fine-tuning"],
   },
   {
     id: "Career Mentorship",
