@@ -251,4 +251,12 @@ export const EPISODE_META: Record<number, EpisodeMeta> = {
   83: { tech: ["typescript", "python"], slides: { 3: { diagram: "database-types" }, 5: { diagram: "cloud-providers" } } },
   84: { tech: ["typescript", "python"], slides: { 3: { diagram: "docker-pipeline" } } },
   85: { tech: ["typescript", "python"], slides: { 3: { diagram: "it-career-tracks" }, 5: { diagram: "salary-progression" } } },
+  86: { tech: ["typescript", "docker"], slides: {} },
+  87: { tech: ["typescript", "docker"], slides: {} },
+  88: { tech: ["typescript", "docker"], slides: {} },
+  89: { tech: ["typescript", "docker"], slides: {} },
+  90: { tech: ["typescript", "docker"], slides: { 3: { diagram: "web-stack" } } },
+  91: { tech: ["typescript", "docker"], slides: {} },
+  92: { tech: ["typescript", "docker"], slides: { 3: { diagram: "docker-pipeline" } } },
+  93: { tech: ["azure", "docker"], slides: { 3: { diagram: "cloud-providers" }, 4: { diagram: "rest-api" } } },
 };
